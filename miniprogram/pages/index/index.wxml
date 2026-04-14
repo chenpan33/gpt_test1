@@ -1,0 +1,18 @@
+<view class="container">
+  <button class="upload-btn" bindtap="onChooseImage" loading="{{loading}}">
+    上传票据图片
+  </button>
+
+  <image wx:if="{{imagePath}}" src="{{imagePath}}" mode="widthFix" class="preview" />
+
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+
+  <view wx:if="{{ticket}}" class="ticket-card">
+    <view class="title">电子票根</view>
+    <view class="row"><text>票据类型</text><text>{{ticket.ticketType}}</text></view>
+    <view class="row"><text>金额</text><text>¥ {{ticket.amount}}</text></view>
+    <view class="row"><text>日期</text><text>{{ticket.date}}</text></view>
+    <view class="row"><text>商户</text><text>{{ticket.merchant}}</text></view>
+    <view class="row"><text>票号</text><text>{{ticket.ticketNo}}</text></view>
+  </view>
+</view>

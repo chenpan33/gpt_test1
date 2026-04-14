@@ -1,0 +1,40 @@
+.container {
+  padding: 24rpx;
+}
+
+.upload-btn {
+  background: #2563eb;
+  color: #fff;
+  border-radius: 16rpx;
+}
+
+.preview {
+  margin-top: 24rpx;
+  width: 100%;
+  border-radius: 12rpx;
+}
+
+.error {
+  margin-top: 20rpx;
+  color: #dc2626;
+}
+
+.ticket-card {
+  margin-top: 24rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.08);
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 16rpx;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}

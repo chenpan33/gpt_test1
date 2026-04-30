@@ -27,12 +27,7 @@ class MCPWeatherTool:
         self.tools = {"get_weather": self.get_weather}
 
     def get_weather(self, city: str) -> Dict[str, Any]:
-        # Deterministic response for reproducible verification.
-        return {
-            "city": city,
-            "forecast": "sunny",
-            "temperature_c": 26,
-        }
+        return {"city": city, "forecast": "sunny", "temperature_c": 26}
 
     def call(self, name: str, args: Dict[str, Any]) -> Dict[str, Any]:
         if name not in self.tools:
@@ -41,8 +36,6 @@ class MCPWeatherTool:
 
 
 class AutoGenCoordinator:
-    """Lightweight coordinator to represent AutoGen orchestration intent."""
-
     def plan(self, user_task: str) -> str:
         return f"Plan: ask LLM for tool call to solve task -> {user_task}"
 
@@ -59,8 +52,14 @@ class LLMRunner:
         return self._real_tool_call(user_prompt)
 
     def _real_tool_call(self, user_prompt: str) -> ToolCall:
-        # Lazy imports for environments that only run mock mode.
-        from langchain_openai import ChatOpenAI
+        try:
+            from langchain_openai import ChatOpenAI
+        except ModuleNotFoundError as exc:
+            raise ModuleNotFoundError(
+                "Missing dependency: langchain_openai. "
+                "Run: python3 -m pip install -r requirements.txt "
+                "or use: bash run_demo.sh real"
+            ) from exc
 
         llm = ChatOpenAI(
             model=self.model,
@@ -88,10 +87,7 @@ class LLMRunner:
 
         response = llm.invoke(
             [
-                {
-                    "role": "system",
-                    "content": "You must call tools when weather is requested.",
-                },
+                {"role": "system", "content": "You must call tools when weather is requested."},
                 {"role": "user", "content": user_prompt},
             ],
             tools=tools,
@@ -135,15 +131,13 @@ def main() -> int:
     if args.verify:
         validate_function_call(tool_call)
 
-    mcp = MCPWeatherTool()
-    result = mcp.call(tool_call.name, tool_call.arguments)
+    result = MCPWeatherTool().call(tool_call.name, tool_call.arguments)
     print(f"MCP Result => {result}")
 
     if args.verify:
         if "forecast" not in result:
             raise AssertionError("MCP result missing field: forecast")
         print("✅ FUNCTION_CALL_VERIFICATION: PASS")
-
     return 0
 
 
